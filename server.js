@@ -12,12 +12,6 @@ const PORT = process.env.PORT || 3000;
 // Gzip compression
 app.use(compression());
 
-// Serve static files from the dist directory
-app.use(express.static(path.join(__dirname, 'dist'), {
-  maxAge: '1y',
-  etag: true,
-}));
-
 // Security headers
 app.use((req, res, next) => {
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -26,8 +20,14 @@ app.use((req, res, next) => {
   next();
 });
 
-// SPA fallback - serve index.html for all routes
-app.get('/*', (req, res) => {
+// Serve static files from the dist directory
+app.use(express.static(path.join(__dirname, 'dist'), {
+  maxAge: '1y',
+  etag: true,
+}));
+
+// SPA fallback - serve index.html for all other routes
+app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
